@@ -1,0 +1,84 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.stage{
+    display: flex;
+    gap: 3rem;
+}
+
+/*Cajas*/
+
+.box{
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    background: #00d9ff;
+    /*Animation: nombreanimacion tiempo tiempodeanim modalidadTimepo*/
+    animation: entrada 900ms ease-out forwards,
+               movimiento 4s ease-in-out infinite;
+}
+
+.box--delay{
+    background: #ff4fd8;
+    animation-delay: 0.5s, 1.5s;
+}
+
+/*ANIMACIÓN*/
+
+@keyframes entrada{
+    0%{ /*Primer Keyframe*/
+        opacity: 0;
+        transform: translateY(100px) scale(.6);
+    }
+
+    60%{ /*Segundo Keyframe*/
+        opacity: 1;
+        transform: translateY(-10px) scale(1.1);
+    }
+
+    100%{ /*Tercer Keyframe*/
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes movimiento{
+
+    0%{
+        transform: translateY(0) rotate(0deg);
+        border-radius: 16px;
+    }
+
+    25%{
+        transform: translateY(0) rotate(90deg);
+        border-radius: 40px;
+        background: #4dff9a;
+    }
+
+    50%{
+        transform: translateY(30px) rotate(180deg) ;
+        background: #ffd54d;
+    }
+
+    75%{
+        transform: translateY(30px) rotate(270dg);
+        border-radius: 50px;
+        background: #ff6b6b;
+    }
+
+    100%{
+        transform: translateY(0) rotate(360deg);
+        background: #00d9ff;
+    }
+}
